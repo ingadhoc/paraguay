@@ -11,7 +11,12 @@ class TestMultiCountry(TransactionCase):
         country_ar = self.env.ref("base.ar")
         partner = self.env["res.partner"].create({"name": "Company AR", "country_id": country_ar.id})
         company = self.env["res.company"].create(
-            {"name": "Company AR", "partner_id": partner.id, "currency_id": country_ar.currency_id.id}
+            {
+                "name": "Company AR",
+                "partner_id": partner.id,
+                "currency_id": country_ar.currency_id.id,
+                "tax_calculation_rounding_method": "round_globally",
+            }
         )
         self.assertEqual(company.country_id, country_ar)
         self.assertEqual(partner.country_id, country_ar)
